@@ -13,3 +13,7 @@ output/*.png
 
 # combined copy of the four raw files; now rebuilt by code/01_clean_data.R
 raw_data/heart_disease.csv
+
+# report compiled by the Docker container (keep the empty folder)
+report/*
+!report/.gitkeep

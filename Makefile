@@ -20,3 +20,27 @@ clean:
 .PHONY: install
 install:
 	Rscript -e "renv::restore(prompt = FALSE)"
+
+# ---------------------------------------------------------------------------
+# Docker
+# ---------------------------------------------------------------------------
+IMAGE = zliu662/data550-final
+
+# build the Docker image locally (not needed to run the report: the image is
+# also on DockerHub)
+.PHONY: docker-build
+docker-build:
+	docker build --platform linux/amd64 -t $(IMAGE) .
+
+# run the image (Mac/Linux); the compiled report is saved in report/
+.PHONY: docker-run
+docker-run:
+	docker run --rm --platform linux/amd64 \
+	  -v "$$(pwd)/report":/home/rstudio/project/report $(IMAGE)
+
+# run the image (Windows, Git Bash); the extra / at the start of the path is
+# needed for Git Bash to mount the folder correctly
+.PHONY: docker-run-windows
+docker-run-windows:
+	docker run --rm --platform linux/amd64 \
+	  -v "/$$(pwd)/report":/home/rstudio/project/report $(IMAGE)
